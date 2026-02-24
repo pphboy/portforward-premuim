@@ -2,12 +2,12 @@
 
 ## Phase 1: 基础 TCP 隧道
 
-- [ ] Proxy Server 监听端口，接受连接
-- [ ] Proxy Client 主动连接 Server
-- [ ] 建立双向 TCP 隧道
-- [ ] 实现端口映射转发
-- [ ] vps服务器的连接配置，最简的tcp，不加密
-- [ ] tcp转发隧道的demo
+- [x] Proxy Server 监听端口，接受连接
+- [x] Proxy Client 主动连接 Server
+- [x] 建立双向 TCP 隧道
+- [x] 实现端口映射转发
+- [x] vps服务器的连接配置，最简的tcp，不加密
+- [x] tcp转发隧道的demo
 
 ## Phase 2: 配置管理
 

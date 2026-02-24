@@ -7,7 +7,6 @@ Go-based port forwarding application with VPS server support and TCP tunnel func
 ## commit
 
 每次修改内容都需要提交一个commit，并详细本次修改
-每次操作完后，保存会话到 ./sessions 目录下，并提交
 
 ## Build Commands
 
@@ -191,6 +190,27 @@ go func() {
 
 - Use structured logger (`zap`, `zerolog`, `slog`)
 - Don't log passwords, tokens, or secrets
+
+## TODO 执行清单
+
+项目使用 `TODOLIST.md` 作为 opencode 的执行清单。每个任务项都必须在 `TODOLIST.md` 中标记为 `in_progress` 后才能开始开发。
+
+### 执行流程
+
+1. **查看清单**: 读取 `TODOLIST.md` 了解待办任务
+2. **标记进行中**: 将选中的任务标记为 `- [ ]` → `- [x]` (实际是标记为进行中状态)
+3. **执行开发**: 按照任务要求进行开发
+4. **完成标记**: 任务完成后更新清单状态
+5. **提交代码**: 每次修改都必须提交 commit
+
+### Phase 优先级
+
+按照以下顺序执行：
+1. Phase 1: 基础 TCP 隧道
+2. Phase 2: 配置管理
+3. Phase 3: UI/控制面
+
+> **注意**: UI 只实现 Web UI，不需要 TUI/CUI
 
 ## Skills
 

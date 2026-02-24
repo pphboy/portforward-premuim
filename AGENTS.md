@@ -1,0 +1,173 @@
+# AGENTS.md - Portforward-premium-go
+
+## Project Overview
+
+Go-based port forwarding application with VPS server support and TCP tunnel functionality.
+
+## commit
+
+每次修改内容都需要提交一个commit，并详细本次修改
+
+## Build Commands
+
+```bash
+# Initialize Go module
+go mod init github.com/portforward-premium-go
+
+# Build
+go build -o bin/portforward ./cmd
+
+# Run
+go run ./cmd
+
+# Run tests
+go test ./...
+
+# Run single test
+go test -v -run TestFunctionName ./package/path
+
+# Test with coverage
+go test -cover ./...
+
+# Lint
+go vet ./...
+
+# Format
+go fmt ./...
+
+# Tidy dependencies
+go mod tidy
+
+# Check race conditions
+go test -race ./...
+```
+
+## Development Commands
+
+```bash
+# Install linter
+go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+
+# Run linter
+golangci-lint run ./...
+
+# Format check
+gofmt -l -w .
+```
+
+## Code Style Guidelines
+
+### General Principles
+
+- **Simplicity**: Prefer simple, readable code over clever solutions
+- **Idiomatic Go**: Follow Go conventions
+- **Minimalism**: Keep functions small and focused
+- **Error handling**: Always handle errors explicitly, never ignore them
+
+### Formatting
+
+- Use `go fmt` or `gofmt`
+- Tab indentation
+- Group imports with blank lines between groups
+- No trailing whitespace
+
+### Naming Conventions
+
+**Variables/Functions**: camelCase - `remoteHost`, `connectionTimeout`
+
+**Constants**: PascalCase exported - `MaxConnections`, camelCase unexported - `defaultTimeout`
+
+**Types**: PascalCase - `HostConfig`, `PortMapping`
+
+**Packages**: lowercase, short - `config`, `proxy`, `transport`
+
+### Types
+
+- `uint16` for ports
+- `time.Duration` for timeouts
+- `int` for general integers
+- `string` for text
+- `bool` for flags
+
+### Error Handling
+
+```go
+if err != nil {
+    return fmt.Errorf("failed to connect to %s: %w", host, err)
+}
+
+var ErrNotFound = errors.New("not found")
+
+// Never ignore errors with _
+_, err := DoSomething()
+```
+
+### Concurrency
+
+- Use `context.Context` for cancellation/timeouts
+- Use `sync.WaitGroup` for goroutines
+- Use `sync.Mutex` or `sync.RWMutex` for shared state
+- Use channels for communication
+
+### Testing
+
+- Use table-driven tests
+- Test edge cases and errors
+- Descriptive names: `TestDialTimeout`
+- Keep tests in `*_test.go` in same package
+- Use subtests
+
+```go
+func TestPortMapping(t *testing.T) {
+    tests := []struct {
+        name     string
+        local    uint16
+        remote   uint16
+        wantErr bool
+    }{
+        {"valid", 8080, 80, false},
+        {"invalid_port", 0, 80, true},
+    }
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            // test logic
+        })
+    }
+}
+```
+
+## Project Structure
+
+```
+portforward-premium-go/
+├── cmd/              # Entry points
+├── internal/         # Private code
+│   ├── config/       # Configuration
+│   ├── proxy/        # Port forwarding
+│   ├── server/       # Server implementations
+│   └── transport/    # Transport layer
+├── pkg/              # Reusable packages
+├── go.mod
+└── go.sum
+```
+
+## Common Patterns
+
+### Graceful Shutdown
+
+```go
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+go func() {
+    sigCh := make(chan os.Signal, 1)
+    signal.Notify(sigCh, os.Interrupt)
+    <-sigCh
+    cancel()
+}()
+```
+
+### Logging
+
+- Use structured logger (`zap`, `zerolog`, `slog`)
+- Don't log passwords, tokens, or secrets

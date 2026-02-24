@@ -55,9 +55,9 @@ func (c *Config) RemoveMapping(id string) {
 }
 
 func (c *Config) GetMapping(id string) *PortMapping {
-	for _, m := range c.Mappings {
+	for i, m := range c.Mappings {
 		if m.ID == id {
-			return &m
+			return &c.Mappings[i]
 		}
 	}
 	return nil

@@ -153,6 +153,21 @@ portforward-premium-go/
 └── go.sum
 ```
 
+## 技术栈
+
+### 前端技术
+
+- **框架**: Vite + Vue3 + Vue-Router
+- **状态管理**: Pinia
+- **UI格式**: TSX（必须使用 TSX 格式的 Vue 代码）
+
+### 后端技术
+
+- **语言**: Go
+- **Web框架**: Gin
+- **RPC框架**: gRPC
+- **数据库**: SQLite
+
 ## Common Patterns
 
 ### Graceful Shutdown

@@ -160,6 +160,8 @@ portforward-premium-go/
 - **框架**: Vite + Vue3 + Vue-Router
 - **状态管理**: Pinia
 - **UI格式**: TSX（必须使用 TSX 格式的 Vue 代码）
+- **UI风格**: 简洁风格，参考苹果公司设计，使用 Tailwind CSS
+- **设计原则**: 极简主义、大量留白、圆角、细腻的阴影、灰阶配色
 
 ### 后端技术
 
@@ -188,3 +190,12 @@ go func() {
 
 - Use structured logger (`zap`, `zerolog`, `slog`)
 - Don't log passwords, tokens, or secrets
+
+## Skills
+
+### Project-specific skills
+
+- **portforward**: 端口转发相关开发
+- **tcp-tunnel**: TCP 隧道开发
+- **vue-tsx**: Vue TSX 组件开发
+- **tailwind**: Tailwind CSS 样式开发

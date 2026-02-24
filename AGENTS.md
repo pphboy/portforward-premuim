@@ -111,6 +111,8 @@ _, err := DoSomething()
 
 ### Testing
 
+- **TDD First**: 所有代码必须先写测试，再进行开发（测试驱动开发）
+- 所有代码对接前必须先通过测试
 - Use table-driven tests
 - Test edge cases and errors
 - Descriptive names: `TestDialTimeout`

@@ -7,6 +7,7 @@ Go-based port forwarding application with VPS server support and TCP tunnel func
 ## commit
 
 每次修改内容都需要提交一个commit，并详细本次修改
+每次操作完后，保存会话到 ./sessions 目录下，并提交
 
 ## Build Commands
 
